@@ -46,7 +46,7 @@ GLOBAL_KEYWORDS = (
 
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\\s+", " ", str(value).lower().strip())
+    return re.sub(r"\s+", " ", str(value).lower().strip())
 
 
 def country_name_to_code(value: str):
@@ -99,12 +99,12 @@ def find_location_mentions(query: str):
     q = query.lower()
     candidates = []
     for name in list(COUNTRY_ALIASES) + list(CITY_MAIN_AIRPORT):
-        for match in re.finditer(r"(?<!\\w)" + re.escape(name) + r"(?!\\w)", q):
+        for match in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", q):
             candidates.append((match.start(), name))
     for country in pycountry.countries:
         name = country.name.lower()
         if len(name) >= 4:
-            for match in re.finditer(r"(?<!\\w)" + re.escape(name) + r"(?!\\w)", q):
+            for match in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", q):
                 candidates.append((match.start(), name))
     candidates.sort(key=lambda item: item[0])
     result = []
@@ -121,22 +121,22 @@ def parse_route(query: str):
     if any(keyword in q for keyword in GLOBAL_KEYWORDS):
         return None, None
 
-    codes = re.findall(r"\\b[A-Z]{3}\\b", query)
+    codes = re.findall(r"\b[A-Z]{3}\b", query)
     codes = [code.upper() for code in codes if code.upper() in AIRPORTS]
     if len(codes) >= 2:
         return codes[0], codes[1]
 
     # Explicit "from X to Y" and "to Y from X" forms.
-    stop = r"(?:\\s+(?:on|for|under|including|with|in|at)\\b|[.!?]|$)"
-    match = re.search(r"\\bfrom\\s+(.+?)\\s+to\\s+(.+?)" + stop, q)
+    stop = r"(?:\s+(?:on|for|under|including|with|in|at)\b|[.!?]|$)"
+    match = re.search(r"\bfrom\s+(.+?)\s+to\s+(.+?)" + stop, q)
     if match:
         return resolve_location_to_iata(match.group(1)), resolve_location_to_iata(match.group(2))
-    match = re.search(r"\\bto\\s+(.+?)\\s+from\\s+(.+?)" + stop, q)
+    match = re.search(r"\bto\s+(.+?)\s+from\s+(.+?)" + stop, q)
     if match:
         return resolve_location_to_iata(match.group(2)), resolve_location_to_iata(match.group(1))
 
     mentions = find_location_mentions(q)
-    from_match = re.search(r"\\bfrom\\s+(.+?)(?:[.!?]|$)", q)
+    from_match = re.search(r"\bfrom\s+(.+?)(?:[.!?]|$)", q)
     if from_match:
         origin = resolve_location_to_iata(from_match.group(1))
         if origin:
@@ -145,7 +145,7 @@ def parse_route(query: str):
                 return origin, destinations[0]
             return origin, None
 
-    to_match = re.search(r"\\bto\\s+(.+?)(?:[.!?]|$)", q)
+    to_match = re.search(r"\bto\s+(.+?)(?:[.!?]|$)", q)
     if to_match:
         destination = resolve_location_to_iata(to_match.group(1))
         if destination:
@@ -165,10 +165,10 @@ def format_flight(flight: dict):
     dep = flight.get("departure") or {}
     arr = flight.get("arrival") or {}
     return (
-        f"Airline: {airline}\\nFlight: {number}\\n"
-        f"Status: {flight.get('flight_status') or 'Unknown'}\\n"
+        f"Airline: {airline}\nFlight: {number}\n"
+        f"Status: {flight.get('flight_status') or 'Unknown'}\n"
         f"Departure: {dep.get('airport') or 'Unknown'} ({dep.get('iata') or 'N/A'}) "
-        f"at {dep.get('scheduled') or 'Unknown'}\\n"
+        f"at {dep.get('scheduled') or 'Unknown'}\n"
         f"Arrival: {arr.get('airport') or 'Unknown'} ({arr.get('iata') or 'N/A'}) "
         f"at {arr.get('scheduled') or 'Unknown'}"
     )
@@ -222,9 +222,9 @@ def search_flights(query: str, limit: int = 10):
 
     formatted = [format_flight(f) for f in flights[:limit]]
     return (
-        f"Source: AviationStack live/status API\\nRequested route: {route}\\n"
-        f"Matching records: {len(formatted)}\\n\\n" + "\\n\\n---\\n\\n".join(formatted)
-        + "\\n\\nNote: This is flight-status data, not a fare quote or booking confirmation."
+        f"Source: AviationStack live/status API\nRequested route: {route}\n"
+        f"Matching records: {len(formatted)}\n\n" + "\n\n---\n\n".join(formatted)
+        + "\n\nNote: This is flight-status data, not a fare quote or booking confirmation."
     )
 
 
