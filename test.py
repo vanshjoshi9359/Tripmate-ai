@@ -5,10 +5,11 @@ from backend import run_travel_agent
 
 if __name__ == "__main__":
     user_input = input("Enter your travel query: ").strip()
+    if not user_input:
+        raise SystemExit("Please enter a travel query.")
+
     response = run_travel_agent(
         user_input=user_input,
-        # A fresh thread prevents old checkpointed messages from leaking
-        # into a new test run.
         thread_id=f"test_{uuid.uuid4().hex}",
     )
 
