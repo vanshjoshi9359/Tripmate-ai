@@ -1,2 +1,7 @@
 # Tripmate-ai
-postgresql://agentmemory_xiwi_user:Doyw8ISugjfa8iGyuMJMSqYSzc5cpbg2@dpg-dcq7iddg1s2s73fe3c60-a.oregon-postgres.render.com/agentmemory_xiwi
+
+A multi-agent travel planner built with LangGraph, FastAPI, Groq, Tavily, AviationStack and PostgreSQL.
+
+## Configuration
+
+Create a local `.env` file and configure `GROQ_API_KEY`, `GROQ_MODEL`, `TAVILY_API_KEY`, `AVIATIONSTACK_API_KEY`, `DATABASE_URL`, and optionally `DEFAULT_ORIGIN_IATA`. Never commit API keys, passwords, or database connection strings.
