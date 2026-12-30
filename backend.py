@@ -35,7 +35,7 @@ if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY is missing. Please add it to .env")
 
 llm = ChatGroq(
-    model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+    model=os.getenv("GROQ_MODEL", "llama-3.3-70b-version-1"),
     api_key=GROQ_API_KEY,
 )
 
