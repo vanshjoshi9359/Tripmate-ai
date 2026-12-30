@@ -138,7 +138,8 @@ def parse_route(query: str):
     mentions = find_location_mentions(q)
     from_match = re.search(r"\bfrom\s+(.+?)(?:[.!?]|$)", q)
     if from_match:
-        origin = resolve_location_to_iata(from_match.group(1))
+        origin_mentions = find_location_mentions(from_match.group(1))
+        origin = origin_mentions[0] if origin_mentions else None
         if origin:
             destinations = [code for code in mentions if code != origin]
             if destinations:
@@ -147,7 +148,8 @@ def parse_route(query: str):
 
     to_match = re.search(r"\bto\s+(.+?)(?:[.!?]|$)", q)
     if to_match:
-        destination = resolve_location_to_iata(to_match.group(1))
+        destination_mentions = find_location_mentions(to_match.group(1))
+        destination = destination_mentions[0] if destination_mentions else None
         if destination:
             origins = [code for code in mentions if code != destination]
             return (origins[0] if origins else None), destination
