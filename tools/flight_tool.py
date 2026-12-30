@@ -9,8 +9,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.getenv("AVIATIONSTACK_API_KEY")
-DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA")
-BASE_URL = "http://api.aviationstack.com/v1/flights"
+DEFAULT_ORIGIN_IATA = os.getenv("DEFAULT_ORIGIN_IATA", "DAC")
+BASE_URL = "https://api.aviationstack.com/v1/flights"
 AIRPORTS = airportsdata.load("IATA")
 
 COUNTRY_ALIASES = {
