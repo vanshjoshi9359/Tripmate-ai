@@ -64,7 +64,7 @@ def hotel_agent(state: TravelState):
     )
     try:
         results = tavily_search(query)
-        hotel_text = "\\n".join(results) if results else "No hotel search results were returned."
+        hotel_text = "\n".join(results) if results else "No hotel search results were returned."
     except Exception as exc:
         hotel_text = f"Hotel search unavailable: {type(exc).__name__}: {exc}"
     return {
