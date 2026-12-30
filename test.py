@@ -12,12 +12,12 @@ if __name__ == "__main__":
         thread_id=f"test_{uuid.uuid4().hex}",
     )
 
-    print("\\n========== FINAL RESPONSE ==========\\n")
+    print("\n========== FINAL RESPONSE ==========\n")
     print(response["answer"])
-    print("\\n========== FLIGHT TOOL DATA ==========\\n")
+    print("\n========== FLIGHT TOOL DATA ==========\n")
     print(response["flight_results"])
-    print("\\n========== HOTEL SEARCH DATA ==========\\n")
+    print("\n========== HOTEL SEARCH DATA ==========\n")
     print(response["hotel_results"])
-    print("\\n========== DRAFT ITINERARY ==========\\n")
+    print("\n========== DRAFT ITINERARY ==========\n")
     print(response["itinerary"])
-    print(f"\\nLLM calls: {response['llm_calls']}")
+    print(f"\nLLM calls: {response['llm_calls']}")
